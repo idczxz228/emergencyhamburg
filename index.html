@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Портал Законодательства | Emergency Hamburg RP</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent-color: #3b82f6;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: #020617;
+            padding: 20px;
+            text-align: center;
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 24px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        header p {
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 20px;
+        }
+
+        /* Навигация (Кодексы) */
+        nav {
+            background-color: var(--card-bg);
+            padding: 15px;
+            border-radius: 8px;
+            height: fit-content;
+        }
+
+        nav h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            list-style: none;
+        }
+
+        nav li {
+            margin-bottom: 8px;
+        }
+
+        nav a {
+            color: var(--text-color);
+            text-decoration: none;
+            font-size: 15px;
+            display: block;
+            padding: 6px 10px;
+            border-radius: 4px;
+            transition: 0.2s;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        /* Контентная часть */
+        main {
+            background-color: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .law-section {
+            display: none;
+        }
+
+        .law-section.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--accent-color);
+            margin-bottom: 20px;
+            border-bottom: 1px solid #334155;
+            padding-bottom: 10px;
+        }
+
+        .article {
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .article-title {
+            font-weight: bold;
+            color: #60a5fa;
+            margin-bottom: 5px;
+        }
+
+        /* Теги фракций для удобства */
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: bold;
+            border-radius: 4px;
+            margin-left: 5px;
+            text-transform: uppercase;
+        }
+        .fsb { background-color: #7f1d1d; color: #fca5a5; }
+        .dps { background-color: #1e3a8a; color: #93c5fd; }
+        .pps { background-color: #14532d; color: #86efac; }
+        .army { background-color: #78350f; color: #fde047; }
+        .mchs { background-color: #c2410c; color: #fdba74; }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>База Данных Законодательства</h1>
+    <p>Официальный нормативно-правовой портал проекта Emergency Hamburg RP</p>
+</header>
+
+<div class="container">
+    <nav>
+        <h3>Кодексы</h3>
+        <ul>
+            <li><a href="#" class="active" onclick="showLaw('uk')">Уголовный кодекс (УК)</a></li>
+            <li><a href="#" onclick="showLaw('koap')">КоАП</a></li>
+            <li><a href="#" onclick="showLaw('upk')">Процессуальный кодекс</a></li>
+            <li><a href="#" onclick="showLaw('pdd')">Дорожный кодекс (ПДД)</a></li>
+        </ul>
+        <br>
+        <h3>Зоны фракций</h3>
+        <p style="font-size: 12px; color: var(--text-muted)">Кто за что отвечает:</p>
+        <div style="margin-top: 5px; font-size: 13px;">
+            <span class="badge fsb">ФСБ</span> — Терроризм/ОПГ<br>
+            <span class="badge pps">ППС</span> — Порядок на улицах<br>
+            <span class="badge dps">ДПС</span> — Дороги и ПДД<br>
+            <span class="badge army">Армия</span> — Охрана ВЧ/Поставки<br>
+            <span class="badge mchs">МЧС</span> — Пожары/Спасение
+        </div>
+    </nav>
+
+    <main>
+        
+        <div id="uk" class="law-section active">
+            <h2>Уголовный Кодекс (УК)</h2>
+            <div class="article">
+                <div class="article-title">Статья 1.1. Нападение на гражданское лицо <span class="badge pps">ППС</span> <span class="badge fsb">ФСБ</span></div>
+                <p>Применение физической силы или оружия в отношении гражданского. Наказывается лишением свободы сроком на 3 года (30 минут тюрьмы).</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Статья 1.2. Нападение на гос. служащего <span class="badge pps">ППС</span> <span class="badge fsb">ФСБ</span> <span class="badge army">Армия</span></div>
+                <p>Вооруженное или физическое нападение на сотрудника при исполнении. Наказывается лишением свободы сроком на 5 лет (50 минут тюрьмы) и изъятием лицензии на оружие.</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Статья 2.1. Терроризм и захват зданий <span class="badge fsb">ФСБ</span> <span class="badge army">Армия</span></div>
+                <p>Организация или участие в теракте, захвате заложников или стратегических объектов. Наказывается 6 годами лишения свободы.</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Статья 3.1. Проникновение на охраняемую территорию <span class="badge army">Армия</span> <span class="badge fsb">ФСБ</span></div>
+                <p>Незаконное нахождение на территории Военной Части или офиса ФСБ. Нарушитель ликвидируется при отказе покинуть зону, либо задерживается на 4 года.</p>
+            </div>
+        </div>
+
+        <div id="koap" class="law-section">
+            <h2>Кодекс об административных правонарушениях (КоАП)</h2>
+            <div class="article">
+                <div class="article-title">Статья 1.1. Оскорбление сотрудников гос. структур <span class="badge pps">ППС</span> <span class="badge dps">ДПС</span></div>
+                <p>Нецензурная брань или оскорбительное поведение в адрес сотрудника. Штраф: 5.000$ или задержание до 15 минут.</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Статья 1.2. Ложный вызов экстренных служб <span class="badge mchs">МЧС</span> <span class="badge pps">ППС</span></div>
+                <p>Вызов полиции или МЧС без видимой на то причины. Штраф: 3.000$.</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Статья 2.1. Помеха работе спецтранспорта <span class="badge mchs">МЧС</span> <span class="badge dps">ДПС</span></div>
+                <p>Создание препятствий для движения пожарной машины или кареты скорой помощи с проблесковыми маячками. Штраф: 10.000$.</p>
+            </div>
+        </div>
+
+        <div id="upk" class="law-section">
+            <h2>Процессуальный кодекс (Порядок задержания)</h2>
+            <div class="article">
+                <div class="article-title">Стадия 1. Назовите причину</div>
+                <p>Сотрудник (ФСБ/ППС/ДПС) обязан представиться, назвать свою фракцию/звание и четко озвучить причину остановки или задержания.</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Стадия 2. Обыск и Миранда</div>
+                <p>Провести первичный обыск на наличие оружия/запрещенных веществ. Зачитать «Правило Миранды» (Вы имеете право хранить молчание...).</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Стадия 3. Арест</div>
+                <p>Доставить задержанного в КПЗ, составить протокол и посадить на положенный статьей УК срок.</p>
+            </div>
+        </div>
+
+        <div id="pdd" class="law-section">
+            <h2>Дорожный кодекс (ПДД) <span class="badge dps">ДПС</span></h2>
+            <div class="article">
+                <div class="article-title">Статья 1.1. Превышение скорости</div>
+                <p>Движение со скоростью, превышающей установленные лимиты в городе. Штраф: 2.500$.</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Статья 1.2. Езда по встречной полосе</div>
+                <p>Выезд на полосу встречного движения. Штраф: 5.000$ и изъятие водительского удостоверения.</p>
+            </div>
+            <div class="article">
+                <div class="article-title">Статья 1.3. Игнорирование спец. сигналов</div>
+                <p>Непредоставление преимущества колонне ФСБ/Армии или автомобилям ДПС, ППС, МЧС со звуковым сигналом. Штраф: 4.000$.</p>
+            </div>
+        </div>
+
+    </main>
+</div>
+
+<script>
+    function showLaw(lawId) {
+        // Скрываем все секции кодексов
+        const sections = document.querySelectorAll('.law-section');
+        sections.forEach(sec => sec.classList.remove('active'));
+
+        // Убираем активный класс у всех ссылок в меню
+        const links = document.querySelectorAll('nav a');
+        links.forEach(link => link.classList.remove('active'));
+
+        // Показываем нужный кодекс
+        document.getElementById(lawId).classList.add('active');
+
+        // Подсвечиваем кликнутую ссылку
+        event.target.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
